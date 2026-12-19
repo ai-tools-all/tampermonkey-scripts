@@ -8,6 +8,7 @@ folder with a `.user.js` file; the raw URL of that file is the install link.
 Open the raw URL in a browser with Tampermonkey installed — it detects
 `*.user.js` and shows the install page:
 
+- **[Slack Sidebar Toggle](https://raw.githubusercontent.com/ai-tools-all/tampermonkey-scripts/main/slack-sidebar-toggle/slack-sidebar-toggle.user.js)** — [source](slack-sidebar-toggle/slack-sidebar-toggle.user.js)
 - **[Testbook Deslop](https://raw.githubusercontent.com/ai-tools-all/tampermonkey-scripts/main/testbook-deslop/testbook-deslop.user.js)** — [source](testbook-deslop/testbook-deslop.user.js)
 
 Or in Tampermonkey: Dashboard → Utilities → *Import from URL* → paste the raw URL.
@@ -29,6 +30,19 @@ update never fires.
 browsers once it is merged/pushed to `main`.
 
 ## Scripts
+
+### slack-sidebar-toggle
+
+Hides the tab rail, channel sidebar, and top navigation in all Slack workspaces
+by default. Use the bottom-left button to show or hide navigation.
+
+To limit the script to one workspace, open Tampermonkey on Slack and select
+**Choose Slack workspace**. Enter the ID just after `/client/` in the address bar
+(for example, `TXXXXXXXXXX`). Clear the field and press OK to restore all workspaces.
+Tampermonkey saves the setting across script updates and applies it to open Slack tabs.
+
+If you installed the original local script, install this version once from the
+Install section and reload Slack. Accept the new storage and menu permissions.
 
 ### testbook-deslop
 
