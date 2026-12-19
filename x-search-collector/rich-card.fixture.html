@@ -1,0 +1,25 @@
+<article data-testid="tweet">
+  <div data-testid="socialContext"><a href="/bob">Bob reposted</a></div>
+  <div data-testid="Tweet-User-Avatar"><img src="/avatars/ada.jpg" alt="@ada"></div>
+  <div data-testid="User-Name">
+    <a href="/ada"><span dir="auto">Ada</span></a>
+    <svg aria-label="Verified account"></svg>
+    <a href="/ada"><span dir="ltr">@ada</span></a>
+    <a href="/Ada/status/789?s=20" title="April 2, 2026"><time datetime="2026-04-02T00:00:00Z">2h</time></a>
+  </div>
+  <div data-testid="replyContext">Replying to <a href="/bob">@bob</a></div>
+  <div data-testid="tweetText" lang="en" dir="ltr">Legacy <a href="/dev">@dev</a> <a href="/hashtag/Test">#Test</a> #数学 <a href="https://t.co/abc?x=1&amp;y=2" title="https://example.org/full">example.org/…</a></div>
+  <div data-testid="tweetPhoto"><a href="/Ada/status/789/photo/1"><img src="https://pbs.twimg.com/media/pic.jpg?name=small" alt="A blue sky" width="800" height="400"></a></div>
+  <div role="link">
+    <div data-testid="User-Name"><a href="/inner">Inner</a><a href="/inner/status/456"><time datetime="2026-03-01">March 1</time></a></div>
+    <div data-testid="tweetText">Nested #privateToQuote @inner</div>
+    <div data-testid="tweetPhoto"><img src="/media/nested.jpg" alt="Other image"></div>
+    <div role="group" aria-label="900 likes"></div>
+  </div>
+  <div role="group" aria-label="1 reply, 0 reposts, 3,513 likes, 12.5K views">
+    <button data-testid="reply" aria-label="1 Reply. Reply">1</button>
+    <button data-testid="like" aria-label="3513 Likes. Like">3.5K</button>
+    <a href="/Ada/status/789/analytics" aria-label="12.5K Views">12.5K</a>
+    <button data-testid="bookmark" aria-label="Bookmark"></button>
+  </div>
+</article>
