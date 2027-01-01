@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Slack Sidebar Toggle
 // @namespace    local.slack
-// @version      1.3.0
+// @version      1.3.1
 // @updateURL    https://raw.githubusercontent.com/ai-tools-all/tampermonkey-scripts/main/slack-sidebar-toggle/slack-sidebar-toggle.user.js
 // @downloadURL  https://raw.githubusercontent.com/ai-tools-all/tampermonkey-scripts/main/slack-sidebar-toggle/slack-sidebar-toggle.user.js
 // @description  Hide navigation and compact the channel header, tabs, and message composer in all Slack workspaces or one selected workspace.
@@ -60,9 +60,10 @@
     }
 
     ${hidden} .p-view_contents--primary .p-view_header {
-      height: 36px !important;
+      height: 33px !important;
     }
 
+    ${hidden} .p-view_contents--primary .p-view_header,
     ${hidden} .p-view_contents--primary [data-qa="channel_tab_bar"] {
       zoom: 0.85 !important;
     }
