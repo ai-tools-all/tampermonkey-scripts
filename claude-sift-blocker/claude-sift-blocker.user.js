@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Claude Sift Blocker
 // @namespace    https://github.com/ai-tools-all/tampermonkey-scripts
-// @version      1.0.0
-// @description  Block Sift scripts, tracking pixels and page requests to s-cdn.anthropic.com.
+// @version      1.1.0
+// @description  Block Sift scripts, tracking pixels and page requests on Claude and Anthropic pages.
 // @match        https://*.claude.ai/*
 // @match        https://*.anthropic.com/*
 // @run-at       document-start
@@ -17,7 +17,13 @@
 
   function blocked(value) {
     try {
-      return new URL(value, document.baseURI).hostname.replace(/\.$/, '') === 's-cdn.anthropic.com';
+      const host = new URL(value, document.baseURI).hostname.replace(/\.$/, '');
+
+      // Match URL hosts explicitly. DNS aliases are invisible to page scripts.
+      return host === 's-cdn.anthropic.com'
+        || host === 'b-0.hexagon-cdn.com'
+        || host === 'hexagon-analytics.com'
+        || host.endsWith('.hexagon-analytics.com');
     } catch {
       return false;
     }
