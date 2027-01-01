@@ -34,7 +34,9 @@ browsers once it is merged/pushed to `main`.
 ### slack-sidebar-toggle
 
 Hides the tab rail, channel sidebar, and top navigation in all Slack workspaces
-by default. Use the bottom-left button to show or hide navigation.
+by default. This also shrinks the channel header, tabs, and message composer.
+Use ☰ at the bottom left to restore navigation and normal spacing. Select
+**Hide navigation** to return to the compact layout.
 
 To limit the script to one workspace, open Tampermonkey on Slack and select
 **Choose Slack workspace**. Enter the ID just after `/client/` in the address bar

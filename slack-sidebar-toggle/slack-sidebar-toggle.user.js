@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         Slack Sidebar Toggle
 // @namespace    local.slack
-// @version      1.2.0
+// @version      1.3.0
 // @updateURL    https://raw.githubusercontent.com/ai-tools-all/tampermonkey-scripts/main/slack-sidebar-toggle/slack-sidebar-toggle.user.js
 // @downloadURL  https://raw.githubusercontent.com/ai-tools-all/tampermonkey-scripts/main/slack-sidebar-toggle/slack-sidebar-toggle.user.js
-// @description  Start with the tab rail, channel sidebar, and top navigation hidden in all Slack workspaces or one selected workspace.
+// @description  Hide navigation and compact the channel header, tabs, and message composer in all Slack workspaces or one selected workspace.
 // @match        https://app.slack.com/client/*
 // @run-at       document-start
 // @noframes
@@ -54,6 +54,45 @@
       column-gap: 0 !important;
     }
 
+    /* Slack still subtracts the hidden top navigation from the workspace height. */
+    ${hidden} .p-ia4_client:has(.p-ia4_top_nav[data-qa="top-nav"]) .p-client_workspace_wrapper {
+      height: 100% !important;
+    }
+
+    ${hidden} .p-view_contents--primary .p-view_header {
+      height: 36px !important;
+    }
+
+    ${hidden} .p-view_contents--primary [data-qa="channel_tab_bar"] {
+      zoom: 0.85 !important;
+    }
+
+    ${hidden} .p-message_pane_input .ql-editor[data-qa="texty_input"] {
+      padding-block: 4px !important;
+      min-height: calc(1lh + 8px) !important;
+    }
+
+    ${hidden} .p-message_pane_input :is(.c-wysiwyg_container__prefix, .c-wysiwyg_container__toolbar_buttons, .c-wysiwyg_container__suffix) {
+      padding-block: 0 !important;
+    }
+
+    ${hidden} .p-message_pane_input .p-notification_bar {
+      height: 18px !important;
+    }
+
+    ${hidden} .p-message_pane_input_inner {
+      margin-left: 26px !important;
+    }
+
+    ${hidden} #${buttonId} {
+      left: 7px;
+      bottom: 24px;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      font-size: 18px;
+    }
+
     #${buttonId} {
       position: fixed;
       z-index: 10000;
@@ -91,9 +130,10 @@
       inWorkspace && navigationHidden,
     );
     button.hidden = !inWorkspace;
-    button.textContent = navigationHidden
-      ? "Show navigation"
-      : "Hide navigation";
+    const label = navigationHidden ? "Show navigation" : "Hide navigation";
+    button.title = label;
+    button.setAttribute("aria-label", label);
+    button.textContent = navigationHidden ? "☰" : label;
 
     if (document.body && !button.isConnected) {
       document.body.append(button);
